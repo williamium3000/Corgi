@@ -1,0 +1,9 @@
+{
+  "name": "corgi",
+  "version": "0.2.3",
+  "description": "Git-native research, experiment handoffs, project recovery and evidence review.",
+  "author": {
+    "name": "Corgi contributors"
+  },
+  "hooks": "./hooks/claude.json"
+}

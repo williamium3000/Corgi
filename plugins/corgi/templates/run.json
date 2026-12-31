@@ -1,0 +1,31 @@
+{
+  "issue": 37,
+  "task": "training",
+  "pr": 41,
+  "branch": "exp/compose",
+  "code_sha": "1111111111111111111111111111111111111111",
+  "environment": "README.md",
+  "config": "configs/b.json",
+  "command": "illustrative-only",
+  "executor": "external-team",
+  "model": "hf://example/base@2222222222222222222222222222222222222222",
+  "data": "ms://example-data/train@3333333333333333333333333333333333333333",
+  "protocol": "4444444444444444444444444444444444444444",
+  "budget": "6000000 visual tokens",
+  "selection": "final",
+  "metric": "accuracy_pct",
+  "direction": "max",
+  "method": "composition-b",
+  "source": "https://github.com/example/research-demo/issues/37#issuecomment-100",
+  "run_id": "i37-s11-a1",
+  "job_id": "job-1",
+  "seed": 11,
+  "status": "succeeded",
+  "value": 73.0,
+  "artifacts": {
+    "checkpoint": "hf://example/exp37/model/11@5555555555555555555555555555555555555555",
+    "train_log": "hf://example/exp37/train/11@5555555555555555555555555555555555555555",
+    "eval_log": "hf://example/exp37/eval/11@5555555555555555555555555555555555555555",
+    "results": "hf://example/exp37/results/11@5555555555555555555555555555555555555555"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "corgi",
+  "version": "0.2.3",
+  "description": "Git-native research, experiment handoffs, project recovery and evidence review."
+}

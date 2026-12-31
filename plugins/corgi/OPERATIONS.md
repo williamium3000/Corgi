@@ -1,4 +1,4 @@
-# Operations for AutoResearch 0.2.2
+# Operations for Corgi 0.2.3
 
 ## Scope
 

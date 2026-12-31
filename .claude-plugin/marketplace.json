@@ -1,12 +1,12 @@
 {
   "name": "research-tools",
   "owner": {
-    "name": "AutoResearch"
+    "name": "Corgi"
   },
   "plugins": [
     {
-      "name": "autoresearch",
-      "source": "./plugins/autoresearch",
+      "name": "corgi",
+      "source": "./plugins/corgi",
       "description": "Collaborative AI research, experiment handoffs, project recovery and evidence review."
     }
   ],

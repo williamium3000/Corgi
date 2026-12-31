@@ -1,10 +1,10 @@
-# AutoResearch
+# Corgi
 
-**一个研究入口，四种可独立使用的能力。** 在 Claude Code 或 Codex 中进行文献调研、设计对照、交接实验、整理证据和独立复核。合作者只用 GitHub 和项目原有的产物平台也能参与。
+**Corgi（COllaborative Research in GIt）：一个研究入口，四种可独立使用的能力。** 在 Claude Code 或 Codex 中进行文献调研、设计对照、交接实验、整理证据和独立复核。合作者只用 GitHub 和项目原有的产物平台也能参与。
 
-0.2.2 是可本地安装的 Claude Code 原生插件，也提供 Codex 插件清单。典型场景是一个 Agent 写代码，外部团队跑实验，另一个 Agent 在全新 checkout 接手。默认 Guided 模式，实验归外部团队。没有常驻服务、自动发帖或 GPU 提交。
+0.2.3 是可本地安装的（0.2.2 及更早版本名为 AutoResearch，本版仅更名）。它是 Claude Code 原生插件，也提供 Codex 插件清单。典型场景是一个 Agent 写代码，外部团队跑实验，另一个 Agent 在全新 checkout 接手。默认 Guided 模式，实验归外部团队。没有常驻服务、自动发帖或 GPU 提交。
 
-读源码可以先看 [research](plugins/autoresearch/skills/research/SKILL.md)，它按需要读取 [memory](plugins/autoresearch/skills/memory/SKILL.md)、[experiment](plugins/autoresearch/skills/experiment/SKILL.md) 和 [verify](plugins/autoresearch/skills/verify/SKILL.md)。[Hook 配置](plugins/autoresearch/hooks/claude.json) 注册两个会话事件，[claude_hook.py](plugins/autoresearch/scripts/claude_hook.py) 提供只读提示。[ar.py](plugins/autoresearch/scripts/ar.py) 处理可复查的本地操作。研究循环由当前宿主模型推进。
+读源码可以先看 [research](plugins/corgi/skills/research/SKILL.md)，它按需要读取 [memory](plugins/corgi/skills/memory/SKILL.md)、[experiment](plugins/corgi/skills/experiment/SKILL.md) 和 [verify](plugins/corgi/skills/verify/SKILL.md)。[Hook 配置](plugins/corgi/hooks/claude.json) 注册两个会话事件，[claude_hook.py](plugins/corgi/scripts/claude_hook.py) 提供只读提示。[ar.py](plugins/corgi/scripts/ar.py) 处理可复查的本地操作。研究循环由当前宿主模型推进。
 
 ## 先试一次离线交接
 
@@ -12,7 +12,7 @@
 
 ```bash
 python3 examples/demo.py
-AR="$PWD/plugins/autoresearch/scripts/ar.py"
+AR="$PWD/plugins/corgi/scripts/ar.py"
 DEMO="$PWD/.research-local/demo/fresh"
 python3 "$AR" --root "$DEMO" resume
 python3 "$AR" --root "$DEMO" search OOM --full
@@ -29,23 +29,23 @@ python3 "$AR" --root "$DEMO" handoff 37
 **Claude Code**
 
 ```bash
-claude plugin install autoresearch --marketplace "$PWD"
-claude plugin details autoresearch@research-tools
+claude plugin install corgi --marketplace "$PWD"
+claude plugin details corgi@research-tools
 ```
 
-仅试用一次也可以从目标项目运行 `claude --plugin-dir /absolute/path/to/autoresearch/plugins/autoresearch`。
+仅试用一次也可以从目标项目运行 `claude --plugin-dir /absolute/path/to/corgi/plugins/corgi`。
 
 **Codex CLI**
 
 ```bash
 codex plugin marketplace add "$PWD"
-codex plugin add autoresearch@research-tools
+codex plugin add corgi@research-tools
 codex plugin list -m research-tools --json
 ```
 
-启用插件后，直接用自然语言描述任务即可。Claude Code 会看到可用 Skill 的名称和描述，模型选中时才加载正文。是否选中取决于当前任务、上下文与权限。想指定入口时，可以在 Claude Code 输入 `/autoresearch:research`，或在 Codex 中从 Skills 选择 `autoresearch:research`。无需按顺序调用四项。
+启用插件后，直接用自然语言描述任务即可。Claude Code 会看到可用 Skill 的名称和描述，模型选中时才加载正文。是否选中取决于当前任务、上下文与权限。想指定入口时，可以在 Claude Code 输入 `/corgi:research`，或在 Codex 中从 Skills 选择 `corgi:research`。无需按顺序调用四项。
 
-如果已从本地 marketplace 安装 0.2.1，先保留自定义改动，将原 marketplace 路径中的插件源更新到 0.2.2。Claude Code 运行 `claude plugin update autoresearch@research-tools` 后重启。Codex CLI 运行 `codex plugin add autoresearch@research-tools` 后开启新会话。两种方式均在隔离的本地配置中实测。研究仓库和插件分发目录请分开保留。
+如果已从本地 marketplace 安装 0.2.1，先保留自定义改动，将原 marketplace 路径中的插件源更新到 0.2.3。Claude Code 运行 `claude plugin update corgi@research-tools` 后重启。Codex CLI 运行 `codex plugin add corgi@research-tools` 后开启新会话。两种方式均在隔离的本地配置中实测。研究仓库和插件分发目录请分开保留。
 
 在完成初始化的项目里，Claude Code 的 SessionStart 会提供模式、暂停状态、执行人约束和恢复入口。Stop 会检查交接文件、索引和中断标记，发现问题时提示。两个 Hook 都不联网、不读会话记录、不写项目，也不强制阻止操作。Codex 通过 AGENTS.md 和共享入口恢复。研究判断和协作由宿主模型完成。
 
@@ -63,7 +63,7 @@ codex plugin list -m research-tools --json
 可由 Agent 执行。下面保留手工命令方便审阅。在插件目录定义 AR 后切换到目标研究 Git 仓库。
 
 ```bash
-AR="$PWD/plugins/autoresearch/scripts/ar.py"
+AR="$PWD/plugins/corgi/scripts/ar.py"
 cd /path/to/your/research-repo
 python3 "$AR" init --mode guided --executor external
 # Review the preview, then apply.
@@ -93,11 +93,11 @@ python3 "$AR" search "baseline" --full
 python3 "$AR" check --git
 ```
 
-Issue 是人和 Agent 交接的地方。[实验模板](plugins/autoresearch/templates/issue.md) 包含复现所需信息。原始讨论、PR、Review 和分支快照进入 research/archive/，索引可离线重建。发布前检查敏感内容和可见性。在其他机器接手前需将可共享的记录实际推送到远端。
+Issue 是人和 Agent 交接的地方。[实验模板](plugins/corgi/templates/issue.md) 包含复现所需信息。原始讨论、PR、Review 和分支快照进入 research/archive/，索引可离线重建。发布前检查敏感内容和可见性。在其他机器接手前需将可共享的记录实际推送到远端。
 
 ### 记录一次运行
 
-参考 [运行清单](plugins/autoresearch/templates/run.json)，用实验真实版本替换所有演示值。合作者可以只回帖，由 Agent 整理。纯评测需指定 `task=evaluation` 并固定 eval_log 与 results。训练还需固定 checkpoint 和 train_log。缺证据的成功记录会保留，暂不纳入统计。record 同步刷新本地索引。
+参考 [运行清单](plugins/corgi/templates/run.json)，用实验真实版本替换所有演示值。合作者可以只回帖，由 Agent 整理。纯评测需指定 `task=evaluation` 并固定 eval_log 与 results。训练还需固定 checkpoint 和 train_log。缺证据的成功记录会保留，暂不纳入统计。record 同步刷新本地索引。
 
 ```bash
 python3 "$AR" record .research-local/attempt.json
@@ -111,7 +111,7 @@ GitHub 保存源码、配置、脚本、文档和清单。HF 或 ModelScope 保�
 
 ## 验证与限制
 
-- [完整操作说明](plugins/autoresearch/OPERATIONS.md) 覆盖命令、状态转换、重复提交、统计、回执和恢复。
+- [完整操作说明](plugins/corgi/OPERATIONS.md) 覆盖命令、状态转换、重复提交、统计、回执和恢复。
 - [验收说明](docs/acceptance.md) 列出可以重复的本地检查和需要真实环境的下一步。
 - Continuous 由活跃 Agent 在授权内推进。wake 只做当前 checkout 的通知去重，不会唤醒已关闭的模型进程。需要无人值守时请接已有的调度器。
 - 可选 OpenSSL 验证独立评测方对实际记录的签名。隔离隐藏集、预算限制、跨机器防重与可信评分由独立后端负责。

@@ -12,7 +12,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / "plugins" / "autoresearch"
+PLUGIN = ROOT / "plugins" / "corgi"
 
 
 class Messages(BaseHTTPRequestHandler):
@@ -111,8 +111,8 @@ def test_client(cli, tmp, server):
 
     invoke("git", "init", "-q", "-b", "main")
     invoke(sys.executable, PLUGIN / "scripts/ar.py", "init", "--apply")
-    invoke(cli, "plugin", "install", "autoresearch", "--marketplace", ROOT, "--json")
-    (installed,) = (tmp / "cc/plugins/cache/research-tools/autoresearch").glob("*/scripts/ar.py")
+    invoke(cli, "plugin", "install", "corgi", "--marketplace", ROOT, "--json")
+    (installed,) = (tmp / "cc/plugins/cache/research-tools/corgi").glob("*/scripts/ar.py")
     cmd = shlex.join(["python3", "-B", str(installed), "resume"])
     markers = {
         "research": "Name the strongest rival explanation",
@@ -140,12 +140,12 @@ def test_client(cli, tmp, server):
             "--include-hook-events",
             "--max-turns",
             "2",
-            f"/autoresearch:{skill} check fixture",
+            f"/corgi:{skill} check fixture",
         )
         events = [json.loads(line) for line in raw.splitlines() if line.startswith("{")]
         payload = "\n".join(server.inputs)
         loaded = marker in payload
-        start = "AutoResearch handoff." in payload
+        start = "Corgi handoff." in payload
         hooks = {e.get("hook_event") for e in events if e.get("subtype") == "hook_response"}
         print(
             skill,
@@ -179,7 +179,7 @@ def test_client(cli, tmp, server):
     ]
     for skill, prompt in prompts.items():
         server.inputs.clear()
-        name = f"autoresearch:{skill}"
+        name = f"corgi:{skill}"
         server.pending_tool = ("Skill", {"skill": name})
         answer = invoke(
             cli,
@@ -195,7 +195,7 @@ def test_client(cli, tmp, server):
             prompt,
         )
         first = next(raw for raw in server.inputs if prompt in raw)
-        assert all(f"autoresearch:{s}" in first for s in markers)
+        assert all(f"corgi:{s}" in first for s in markers)
         assert all(desc in first for desc in descriptions)
         assert not any(marker in first for marker in markers.values())
         assert server.pending_tool is None and "offline-ok" in answer

@@ -11,7 +11,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / "plugins/autoresearch"
+PLUGIN = ROOT / "plugins/corgi"
 sys.path[:0] = [str(PLUGIN / "scripts"), str(ROOT / "examples")]
 
 import ar  # noqa: E402
@@ -311,7 +311,7 @@ class TestProject(unittest.TestCase):
 
     def test_host_files(self):
         for path in ("plugin.json", ".claude-plugin/plugin.json"):
-            self.assertEqual(json.loads((PLUGIN / path).read_text())["name"], "autoresearch")
+            self.assertEqual(json.loads((PLUGIN / path).read_text())["name"], "corgi")
         for name in ("research", "experiment", "memory", "verify"):
             skill = PLUGIN / "skills" / name / "SKILL.md"
             self.assertIn(f"name: {name}\n", skill.read_text())

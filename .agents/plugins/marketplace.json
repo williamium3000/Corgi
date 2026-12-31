@@ -2,8 +2,8 @@
   "name": "research-tools",
   "interface": {"displayName": "Research Tools"},
   "plugins": [{
-    "name": "autoresearch",
-    "source": {"source": "local", "path": "./plugins/autoresearch"},
+    "name": "corgi",
+    "source": {"source": "local", "path": "./plugins/corgi"},
     "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
     "category": "Productivity"
   }]

@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(BASE / "plugins/autoresearch/scripts"))
+sys.path.insert(0, str(BASE / "plugins/corgi/scripts"))
 from ar_runs import evidence_gaps, validate  # noqa: E402
 from ar_store import dump, require, strict_json  # noqa: E402
 

@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1]
-TOOL = BASE / "plugins/autoresearch/scripts/ar.py"
+TOOL = BASE / "plugins/corgi/scripts/ar.py"
 
 
 def snapshot(sha):

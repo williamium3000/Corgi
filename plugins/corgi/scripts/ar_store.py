@@ -349,7 +349,7 @@ class Project:
                 defaults = {"Mode": mode, "Executor": executor, "Paused": "no"}
                 missing = [f"{k}: {v}" for k, v in defaults.items() if k.lower() not in known]
                 if missing:
-                    files[rel] = existing + "\n\n## AutoResearch\n\n" + "\n".join(missing) + "\n"
+                    files[rel] = existing + "\n\n## Corgi\n\n" + "\n".join(missing) + "\n"
         # Append only. Never replace existing project instructions.
         for rel, snippet in [
             (".gitignore", "/.research-local/"),
@@ -357,7 +357,7 @@ class Project:
             ("CLAUDE.md", "@AGENTS.md"),
         ]:
             old = self.read(rel, "")
-            marker = "<!-- autoresearch:entry -->" if rel == "AGENTS.md" else snippet
+            marker = "<!-- corgi:entry -->" if rel == "AGENTS.md" else snippet
             if marker in [line.strip() for line in old.splitlines()]:
                 continue
             if rel == "CLAUDE.md":

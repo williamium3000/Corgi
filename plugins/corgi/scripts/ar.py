@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AutoResearch local utilities. Never launch jobs, publish, commit or push."""
+"""Corgi local utilities. Never launch jobs, publish, commit or push."""
 
 import argparse
 import subprocess

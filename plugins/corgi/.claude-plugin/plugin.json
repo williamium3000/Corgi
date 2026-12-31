@@ -1,9 +1,9 @@
 {
-  "name": "autoresearch",
-  "version": "0.2.2",
+  "name": "corgi",
+  "version": "0.2.3",
   "description": "Git-native research, experiment handoffs, project recovery and evidence review.",
   "author": {
-    "name": "AutoResearch contributors"
+    "name": "Corgi contributors"
   },
   "hooks": "./hooks/claude.json"
 }

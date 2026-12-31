@@ -1,4 +1,4 @@
-# AutoResearch 0.2.2 验收报告
+# Corgi 0.2.2 验收报告（验收时名为 AutoResearch，0.2.3 起更名）
 
 2026-12-30 · Claude Code 原生插件 · Codex 兼容
 
@@ -62,10 +62,10 @@
 | T6 并发 | 同一 checkout 的四个进程输入同一个事件号，只有一次得到 review。批量写入期间强制终止进程，重启后可检查和补齐。跨机器调度需独立幂等机制 |
 | T7 受控评分 | 本地合成标签与预测重算出 50% 的准确率。缺样本、重复键、错误版本和篡改回执会被拒绝。使用临时测试密钥，分发包不含密钥 |
 
-解压后在包含根 README.md 的 autoresearch 目录运行。实际插件在 plugins/autoresearch，独立评测示例在 examples/private_accuracy.py。原生测试需要可执行的 Claude Code CLI、Python、Git 和本机回环网络。两个签名测试需要 OpenSSL。
+解压后在包含根 README.md 的 corgi 目录运行。实际插件在 plugins/corgi，独立评测示例在 examples/private_accuracy.py。原生测试需要可执行的 Claude Code CLI、Python、Git 和本机回环网络。两个签名测试需要 OpenSSL。
 
 ```bash
-claude plugin validate --strict plugins/autoresearch
+claude plugin validate --strict plugins/corgi
 claude plugin validate --strict .claude-plugin/marketplace.json
 python3 tests/native_claude.py "$(command -v claude)"
 python3 -m unittest discover -s tests -v

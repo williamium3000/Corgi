@@ -1,0 +1,9 @@
+{
+  "name": "autoresearch",
+  "version": "0.2.2",
+  "description": "Git-native research, experiment handoffs, project recovery and evidence review.",
+  "author": {
+    "name": "AutoResearch contributors"
+  },
+  "hooks": "./hooks/claude.json"
+}

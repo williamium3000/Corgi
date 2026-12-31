@@ -1,0 +1,16 @@
+{
+  "name": "research-tools",
+  "owner": {
+    "name": "AutoResearch"
+  },
+  "plugins": [
+    {
+      "name": "autoresearch",
+      "source": "./plugins/autoresearch",
+      "description": "Collaborative AI research, experiment handoffs, project recovery and evidence review."
+    }
+  ],
+  "metadata": {
+    "description": "Local plugins for collaborative AI research."
+  }
+}
